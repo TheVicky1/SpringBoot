@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01 - Group A",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vicky Patel\",\n  \"email\": \"vicky@devconnect.io\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Backend developer learning Spring Boot\",\n  \"githubUrl\": \"https://github.com/TheVicky1\",\n  \"linkedInUrl\": \"https://linkedin.com/in/vickypatel\",\n  \"yearsOfExperience\": 2.0,\n  \"skillIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Developer - Duplicate Conflict (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate Dev\",\n  \"email\": \"vicky@devconnect.io\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Duplicate email/phone test\",\n  \"yearsOfExperience\": 1.0\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Get Developer By Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/99999"
+          }
+        },
+        {
+          "name": "Replace Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vicky Patel Updated\",\n  \"email\": \"vicky@devconnect.io\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Full-stack Java and Spring Boot developer\",\n  \"githubUrl\": \"https://github.com/TheVicky1\",\n  \"linkedInUrl\": \"https://linkedin.com/in/vickypatel\",\n  \"yearsOfExperience\": 2.5,\n  \"skillIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio via PATCH only\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search Developers By Skill (Matching)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=Java"
+          }
+        },
+        {
+          "name": "Search Developers By Skill (Non-Matching 404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=NonExistentSkill"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Backend\",\n  \"description\": \"Developer collaboration platform REST API\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/TheVicky1/SpringBoot\",\n  \"techStackSkillIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Project - Duplicate Title for Owner (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Backend\",\n  \"description\": \"Duplicate project test\",\n  \"ownerId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Get Project By Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/99999"
+          }
+        },
+        {
+          "name": "Replace Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Platform v2\",\n  \"description\": \"Updated full description\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/TheVicky1/SpringBoot\",\n  \"techStackSkillIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description via PATCH only\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search Projects By Skill (Matching)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=Java"
+          }
+        },
+        {
+          "name": "Search Projects By Skill (Non-Matching 404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=NonExistentSkill"
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developers/1"
+          }
+        }
+      ]
+    }
+  ]
+}
