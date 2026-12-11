@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -189,6 +190,12 @@ public class ProjectServiceImpl implements ProjectService {
     private List<Skill> resolveSkills(List<Long> skillIds) {
         if (skillIds == null || skillIds.isEmpty()) {
             return new ArrayList<>();
+        }
+        if (skillIds.stream().anyMatch(Objects::isNull)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Skill IDs must not contain null values"
+            );
         }
         Set<Long> uniqueIds = new LinkedHashSet<>(skillIds);
         List<Skill> skills = skillRepository.findByIdIn(uniqueIds);

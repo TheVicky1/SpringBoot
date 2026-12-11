@@ -33,7 +33,8 @@
 ## API Endpoints
 
 ### Health Check
-- `GET /api/v1/health` — Returns service health status.
+- `GET /health` — Returns plain-text liveness message.
+- `GET /api/v1/status` — Returns JSON application status, name, version, and timestamp.
 
 ### Developer Module (`/api/v1/developers`)
 | Method | Endpoint | Description | Success Status | Error Statuses |
@@ -65,7 +66,7 @@
   - `name` (String, required), `email` (String, required, unique), `phoneNumber` (String, E.164 format, required, unique), `bio` (String, required), `githubUrl` (String, optional URL), `linkedInUrl` (String, optional URL), `yearsOfExperience` (Double, required, `0..60`), `skillIds` (`List<Long>`, optional).
   - On `PUT`, all updatable fields are replaced (`skillIds` omitted/null clears skills; `githubUrl`/`linkedInUrl` omitted/null clears them). Server-managed `developerId`, `createdAt`, and `updatedAt` are preserved.
 - **`PatchDeveloperRequestDTO`**:
-  - All fields are optional. Omitted (`null`) fields remain unchanged on the existing entity. If `skillIds` is provided (including `[]`), the developer's skills are replaced with the resolved `Skill` records.
+  - All fields are optional. Both omitted fields and explicit `null` values in JSON are treated as `null` and leave the existing entity field unchanged. If `skillIds` is provided (including `[]`), the developer's skills are replaced with the resolved `Skill` records.
 - **`DeveloperResponseDTO`**:
   - `id`, `name`, `email`, `bio`, `yearsOfExperience`, `githubUrl`, `linkedinUrl`, `skills` (`List<String>`), `activeProjectCount` (`int`), `createdAt`, `updatedAt`.
 
@@ -74,7 +75,7 @@
   - `projectTitle` (String, required), `description` (String, required), `ownerId` (Long, required), `githubUrl` (String, optional URL), `techStackSkillIds` (`List<Long>`, optional).
   - On `PUT`, all updatable fields are replaced while preserving `projectId`, `createdAt`, and existing `members`.
 - **`PatchProjectRequestDTO`**:
-  - All fields are optional. Omitted (`null`) fields remain unchanged.
+  - All fields are optional. Both omitted fields and explicit `null` values in JSON are treated as `null` and leave the existing entity field unchanged. If `techStackSkillIds` is provided (including `[]`), the project's tech stack is replaced with the resolved `Skill` records.
 - **`ProjectResponseDTO`**:
   - `projectId`, `projectTitle`, `description`, `githubUrl`, `techStack` (`List<String>`), `owner` (`ProjectOwnerSummaryDTO`: `developerId`, `name`, `email`), `members` (`List<ProjectMemberSummaryDTO>`: `developerId`, `name`, `role`, `joinedAt`), `createdAt`.
 

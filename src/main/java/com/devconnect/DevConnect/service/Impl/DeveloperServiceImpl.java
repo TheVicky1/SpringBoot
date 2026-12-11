@@ -14,9 +14,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -107,6 +109,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         existing.setGitHubURL(dto.getGithubUrl());
         existing.setYearsOfExperience(dto.getYearsOfExperience());
         existing.setSkills(resolveSkills(dto.getSkillIds()));
+        existing.setUpdatedAt(LocalDateTime.now());
 
         Developer saved = developerRepository.save(existing);
         return Optional.of(DeveloperResponseDTO.from(saved));
@@ -161,6 +164,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         if (dto.getSkillIds() != null) {
             existing.setSkills(resolveSkills(dto.getSkillIds()));
         }
+        existing.setUpdatedAt(LocalDateTime.now());
 
         Developer saved = developerRepository.save(existing);
         return Optional.of(DeveloperResponseDTO.from(saved));
@@ -169,6 +173,12 @@ public class DeveloperServiceImpl implements DeveloperService {
     private List<Skill> resolveSkills(List<Long> skillIds) {
         if (skillIds == null || skillIds.isEmpty()) {
             return new ArrayList<>();
+        }
+        if (skillIds.stream().anyMatch(Objects::isNull)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Skill IDs must not contain null values"
+            );
         }
         Set<Long> uniqueIds = new LinkedHashSet<>(skillIds);
         List<Skill> skills = skillRepository.findByIdIn(uniqueIds);
